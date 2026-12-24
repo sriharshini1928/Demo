@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [46c7f0e] - 2026-12-24 12:22:19 IST
+
+- **Progression**: `0ffe0fd` --> `102ddb2` --> `46c7f0e`
+- **Old Commit Hash**: `0ffe0fd`
+- **New Commit Hash**: `46c7f0e`
+- **Timestamp (IST)**: `2026-12-24 12:22:19 IST`
+- **Commit Message**: `feat(backend): add Firebase rules, docs, integration tests, and nav fix`
+
+### Progression Summary
+Added Firebase security rules (firestore.rules, storage.rules), composite indexes (firestore.indexes.json), and adapter blueprint (firebase_repositories.dart).
+Updated Source-Code/README.md with demo credentials, setup/test/build commands, and Firebase activation instructions.
+Expanded test/widget_test.dart to cover onboarding, login, dashboard, explore empty search, create validation, profile/dark-theme toggle, and restart persistence; fixed a real OnboardingScreen pushReplacement root-route bug caught by the test.
+Added Semantics labels to avatar colour swatches in edit_profile_screen.dart. Verified flutter analyze (0 issues) and flutter test (16/16 passed).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+setup/keylogger/Windows/logs/ contains only .gitkeep with no .log files available.
+klog_main.cpp remains source-only and inactive.
+No keylogger activity was invented.
+
+---
+
 ## [0ffe0fd] - 2026-12-24 12:20:07 IST
 
 - **Progression**: `ecc580b` --> `8b315c8` --> `0ffe0fd`
