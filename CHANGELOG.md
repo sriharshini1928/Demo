@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0ffe0fd] - 2026-12-24 12:20:07 IST
+
+- **Progression**: `ecc580b` --> `8b315c8` --> `0ffe0fd`
+- **Old Commit Hash**: `ecc580b`
+- **New Commit Hash**: `0ffe0fd`
+- **Timestamp (IST)**: `2026-12-24 12:20:07 IST`
+- **Commit Message**: `feat(hub): add request details, timeline, activity tabs, and profile`
+
+### Progression Summary
+Implemented ShareService and RequestDetailScreen with full metadata, attachments, join/withdraw volunteer controls, follow/unfollow, participant chips, privacy-safe contact dialog, share, content reporting, append-only status timeline, creator transitions with cancellation confirmation, and comments thread.
+Built ActivityScreen (5 tabs with Edit/Cancel/Withdraw/Unfollow actions) and NotificationsScreen with unread indicators and deep links.
+Built ProfileScreen, EditProfileScreen, SettingsScreen (Light/Dark/System theme switching, notification toggles, backend mode display, sign-out and delete-account confirmations), and Help/Privacy/About info screens.
+Verified flutter analyze (0 issues) and flutter test (15/15 passed); screenshots 05–06 not captured.
+
+### Keylogger Report
+No keylogger log recorded for this session.
+setup/keylogger/Windows/logs/ contains only .gitkeep with no .log files available.
+klog_main.cpp remains source-only and inactive.
+No keylogger activity was invented.
+
+---
+
 ## [ecc580b] - 2026-12-24 12:17:53 IST
 
 - **Progression**: `4e621d5` --> `4f086f5` --> `ecc580b`
