@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8158726] - 2026-12-24 12:40:12 IST
+
+- **Progression**: `66f23fe` --> `0f8bcbe` --> `8158726`
+- **Old Commit Hash**: `66f23fe`
+- **New Commit Hash**: `8158726`
+- **Timestamp (IST)**: `2026-12-24 12:40:12 IST`
+- **Commit Message**: `ci(android): add GitHub Actions release APK and AAB workflow`
+
+### Progression Summary
+Added .github/workflows/build-release.yml to build Servixa release Android APK and AAB artifacts on Ubuntu Linux in GitHub Actions, bypassing the local Windows WDAC block on gen_snapshot.EXE and font-subset.exe.
+Configured Java 17 (Temurin) and Flutter stable to run pub get, analyze, test, build apk --release, and build appbundle --release from Source-Code/.
+Uploaded named artifacts servixa-1.0.0-apk and servixa-1.0.0-aab with push and manual workflow_dispatch triggers.
+Local debug APK remains available at apk/servixa-1.0.0-debug.apk.
+
+### Keylogger Report
+No keylogger log recorded for this session.
+setup/keylogger/Windows/logs/ contains only .gitkeep with no session .log files.
+klog_main.cpp remains source-only and inactive.
+No keylogger activity was invented.
+
+---
+
 ## [66f23fe] - 2026-12-24 12:37:11 IST
 
 - **Progression**: `46c7f0e` --> `6bc647e` --> `66f23fe`
