@@ -1,15 +1,58 @@
+import 'dart:js_interop';
+
 import 'storage_backend_stub.dart';
 
-/// Placeholder Web localStorage backend (completed in M2a).
-StorageBackend createPlatformStorageBackend() => _NoopBackend();
+@JS('window.localStorage')
+external _LocalStorageJS? get _localStorage;
 
-class _NoopBackend implements StorageBackend {
-  @override
-  Future<String?> read(String key) async => null;
+extension type _LocalStorageJS(JSObject _) implements JSObject {
+  external String? getItem(String key);
+  external void setItem(String key, String value);
+  external void removeItem(String key);
+}
+
+/// Browser `window.localStorage` implementation for Flutter Web.
+StorageBackend createPlatformStorageBackend() => _WebStorageBackend();
+
+class _WebStorageBackend implements StorageBackend {
+  final InMemoryStorageBackend _fallback = InMemoryStorageBackend();
 
   @override
-  Future<void> remove(String key) async {}
+  Future<String?> read(String key) async {
+    try {
+      final storage = _localStorage;
+      if (storage == null) return await _fallback.read(key);
+      return storage.getItem(key);
+    } catch (_) {
+      return _fallback.read(key);
+    }
+  }
 
   @override
-  Future<void> write(String key, String value) async {}
+  Future<void> write(String key, String value) async {
+    try {
+      final storage = _localStorage;
+      if (storage == null) {
+        await _fallback.write(key, value);
+        return;
+      }
+      storage.setItem(key, value);
+    } catch (_) {
+      await _fallback.write(key, value);
+    }
+  }
+
+  @override
+  Future<void> remove(String key) async {
+    try {
+      final storage = _localStorage;
+      if (storage == null) {
+        await _fallback.remove(key);
+        return;
+      }
+      storage.removeItem(key);
+    } catch (_) {
+      await _fallback.remove(key);
+    }
+  }
 }
