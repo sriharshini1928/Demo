@@ -6,6 +6,7 @@ import 'providers/notification_provider.dart';
 import 'providers/request_provider.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/local_auth_repository.dart';
+import 'repositories/local_service_request_repository.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/onboarding_screen.dart';
 import 'screens/main_shell_screen.dart';
@@ -13,7 +14,7 @@ import 'services/local_storage_service.dart';
 import 'services/seed_data_service.dart';
 import 'theme/app_theme.dart';
 
-/// Root Servixa application wiring offline-first storage, auth, and theming.
+/// Root Servixa application wiring offline-first storage, auth, requests, and theming.
 class ServixaApp extends StatefulWidget {
   const ServixaApp({
     super.key,
@@ -38,23 +39,38 @@ class _ServixaAppState extends State<ServixaApp> {
   void initState() {
     super.initState();
     _storage = widget.storageService ?? LocalStorageService();
+    final requestRepo = LocalServiceRequestRepository(_storage);
     _themeProvider = ThemeProvider(_storage);
     _authProvider = AuthProvider(LocalAuthRepository(_storage));
-    _requestProvider = RequestProvider();
-    _notificationProvider = NotificationProvider();
+    _requestProvider = RequestProvider(repository: requestRepo);
+    _notificationProvider = NotificationProvider(repository: requestRepo);
+    _authProvider.addListener(_onAuthChanged);
     _bootstrap();
+  }
+
+  void _onAuthChanged() {
+    if (_authProvider.isAuthenticated) {
+      _notificationProvider.loadForUser(_authProvider.currentUser?.id);
+    } else {
+      _notificationProvider.loadForUser(null);
+    }
   }
 
   Future<void> _bootstrap() async {
     await SeedDataService(_storage).ensureSeeded();
     await _themeProvider.load();
+    await _requestProvider.loadRequests();
     await _authProvider.restoreSession();
+    if (_authProvider.isAuthenticated) {
+      await _notificationProvider.loadForUser(_authProvider.currentUser?.id);
+    }
     if (!mounted) return;
     setState(() => _bootstrapped = true);
   }
 
   @override
   void dispose() {
+    _authProvider.removeListener(_onAuthChanged);
     _themeProvider.dispose();
     _authProvider.dispose();
     _requestProvider.dispose();
