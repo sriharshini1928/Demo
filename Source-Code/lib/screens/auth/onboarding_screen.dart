@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/app_scope.dart';
 import '../../theme/app_colors.dart';
-import 'login_screen.dart';
 import 'register_screen.dart';
 
 /// First-run welcome screen introducing Servixa's neighbourhood mission.
@@ -50,15 +49,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _goToLogin() async {
     await AppScope.of(context).authProvider.completeOnboarding();
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-    );
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   Future<void> _goToRegister() async {
     await AppScope.of(context).authProvider.completeOnboarding();
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
+    Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const RegisterScreen()),
     );
   }

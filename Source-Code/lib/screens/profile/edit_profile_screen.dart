@@ -101,28 +101,33 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     children: List.generate(AppColors.avatarSwatches.length, (i) {
                       final color = AppColors.avatarSwatches[i];
                       final selected = i == _avatarIndex;
-                      return GestureDetector(
-                        onTap: () => setState(() => _avatarIndex = i),
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                            border: selected
-                                ? Border.all(
-                                    color: theme.colorScheme.onSurface,
-                                    width: 3,
+                      return Semantics(
+                        button: true,
+                        selected: selected,
+                        label: 'Avatar colour option ${i + 1}',
+                        child: GestureDetector(
+                          onTap: () => setState(() => _avatarIndex = i),
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: color,
+                              shape: BoxShape.circle,
+                              border: selected
+                                  ? Border.all(
+                                      color: theme.colorScheme.onSurface,
+                                      width: 3,
+                                    )
+                                  : null,
+                            ),
+                            child: selected
+                                ? const Icon(
+                                    Icons.check,
+                                    color: Colors.white,
+                                    size: 18,
                                   )
                                 : null,
                           ),
-                          child: selected
-                              ? const Icon(
-                                  Icons.check,
-                                  color: Colors.white,
-                                  size: 18,
-                                )
-                              : null,
                         ),
                       );
                     }),
