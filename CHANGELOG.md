@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [66f23fe] - 2026-12-24 12:37:11 IST
+
+- **Progression**: `46c7f0e` --> `6bc647e` --> `66f23fe`
+- **Old Commit Hash**: `46c7f0e`
+- **New Commit Hash**: `66f23fe`
+- **Timestamp (IST)**: `2026-12-24 12:37:11 IST`
+- **Commit Message**: `chore(git): ignore generated apk and aab binaries`
+
+### Progression Summary
+Added *.apk and *.aab ignore rules to the root .gitignore so generated Android binaries remain local while keeping apk/README.md tracked.
+Retried flutter build apk --release --no-tree-shake-icons; Windows Application Control (WDAC) still blocks gen_snapshot.EXE.
+The installable debug APK remains available locally at apk/servixa-1.0.0-debug.apk (158,373,624 bytes / 151.04 MB).
+Repository working tree is clean after committing this update.
+
+### Keylogger Report
+No keylogger log recorded for this session.
+check.ps1 reported: BUILT no, RUNNING no (klog.exe is missing - run build.ps1 first), LOGGING no (no .log files in logs/).
+setup/keylogger/Windows/logs/ contains only .gitkeep with no session .log files.
+No keylogger activity was invented.
+
+---
+
 ## [46c7f0e] - 2026-12-24 12:22:19 IST
 
 - **Progression**: `0ffe0fd` --> `102ddb2` --> `46c7f0e`
