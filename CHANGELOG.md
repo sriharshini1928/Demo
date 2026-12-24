@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4e621d5] - 2026-12-24 12:15:09 IST
+
+- **Progression**: `bd2051d` --> `31aede9` --> `4e621d5`
+- **Old Commit Hash**: `bd2051d`
+- **New Commit Hash**: `4e621d5`
+- **Timestamp (IST)**: `2026-12-24 12:15:09 IST`
+- **Commit Message**: `feat(auth): add validators, persistence, hashing, and auth screens`
+
+### Progression Summary
+Added validators, date formatting, and role-enforced status transition rules with unit tests in test/validators_and_transitions_test.dart.
+Implemented pure-Dart salted SHA-256 PasswordHasher, serialized LocalStorageService (Android SharedPreferences MethodChannel in MainActivity.kt plus conditional-import Web localStorage via dart:js_interop), BackendConfig, and SeedDataService.
+Implemented AuthRepository, LocalAuthRepository, AuthProvider, ThemeProvider, AppScope, and Onboarding, Login, Register, and Forgot Password screens.
+Verified flutter analyze (0 issues), flutter test (12/12 passed), and Web/Wasm dry run (font-subset.exe blocked by Windows Application Control; screenshot 01-onboarding-auth.png not captured).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+setup/keylogger/Windows/logs/ contains only .gitkeep with no .log files available.
+klog_main.cpp remains source-only and inactive.
+No keylogger activity was invented.
+
+---
+
 ## [bd2051d] - 2026-12-24 12:10:51 IST
 
 - **Progression**: `ccfb653` --> `478721e` --> `bd2051d`
