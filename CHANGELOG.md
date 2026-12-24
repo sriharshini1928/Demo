@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bd2051d] - 2026-12-24 12:10:51 IST
+
+- **Progression**: `ccfb653` --> `478721e` --> `bd2051d`
+- **Old Commit Hash**: `ccfb653`
+- **New Commit Hash**: `bd2051d`
+- **Timestamp (IST)**: `2026-12-24 12:10:51 IST`
+- **Commit Message**: `feat(models): add Material 3 theme and Servixa domain models`
+
+### Progression Summary
+Implemented Material 3 light and dark themes in app_colors.dart and app_theme.dart using deep indigo #1E3A8A primary, emerald #16A34A success accents, and crisp light/dark surfaces.
+Added complete domain models with JSON serialization and copyWith helpers across lib/models/ (AppUser, ServiceRequest, Participation, RequestComment, AppNotification, StatusHistoryEntry, ContentReport).
+Defined all 9 ServiceCategory enum values plus RequestStatus, RequestPriority, ContactPreference, ParticipationStatus, NotificationType, RequestSortOption, and neighbourhood options.
+Verified zero analyzer issues via flutter analyze.
+
+### Keylogger Report
+No keylogger log recorded for this session.
+setup/keylogger/Windows/logs/ contains only .gitkeep with no .log files available.
+klog_main.cpp remains source-only and inactive.
+No keylogger activity was invented.
+
+---
+
 ## [ccfb653] - 2026-12-24 12:04:20 IST
 
 - **Progression**: `bb7f44b` --> `8fea852` --> `ccfb653`
